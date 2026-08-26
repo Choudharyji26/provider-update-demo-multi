@@ -74,7 +74,18 @@ assert.deepEqual(manifest.baseline, {
   ],
   verificationCommand: "pnpm test",
 });
-assert.deepEqual(manifest.baseline.dependencies, packageManifest.dependencies);
+// The live manifest may legitimately carry either the recorded baseline pins or the
+// hero-update target pins (after the deterministic stripe migration applied), so only
+// the non-hero dependencies must match the baseline map exactly; stripe membership in
+// {baseline, target} is asserted separately below.
+assert.deepEqual(
+  Object.keys(packageManifest.dependencies).sort(),
+  Object.keys(manifest.baseline.dependencies).sort(),
+);
+for (const [dependency, requirement] of Object.entries(packageManifest.dependencies)) {
+  if (dependency === "stripe") continue;
+  assert.equal(requirement, manifest.baseline.dependencies[dependency]);
+}
 assert.equal(await readFile(".node-version", "utf8"), `${manifest.baseline.node}\n`);
 assert.equal(await readFile(".nvmrc", "utf8"), `${manifest.baseline.node}\n`);
 assert.equal(
