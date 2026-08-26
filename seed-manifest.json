@@ -1,0 +1,100 @@
+{
+  "schema": "pramaan/provider-update-demo-seed/v1",
+  "repository": {
+    "owner": "Pramaan-Dev",
+    "name": "provider-update-demo-multi",
+    "remote": "https://github.com/Pramaan-Dev/provider-update-demo-multi.git",
+    "baseRef": "main",
+    "headPattern": "product-loop/live-demo-*"
+  },
+  "hero": {
+    "provider": "stripe",
+    "change": "stripe-node.decimal-string-v21",
+    "capability": "provider.update",
+    "environment": "sandbox",
+    "verificationProfile": "provider-update-alpha-stripe-v1"
+  },
+  "baseline": {
+    "dependencies": {
+      "@biomejs/biome": "2.5.4",
+      "@types/node": "24.13.3",
+      "@types/semver": "7.8.0",
+      "better-auth": "1.6.18",
+      "dotenv": "16.4.5",
+      "resend": "6.8.0",
+      "semver": "7.6.3",
+      "stripe": "^20.3.0",
+      "typescript": "6.0.3"
+    },
+    "lockedStripeVersion": "20.4.1",
+    "node": "24.18.0",
+    "packageManager": "pnpm@11.15.1",
+    "verificationCommand": "pnpm test",
+    "testPaths": [
+      "tests/analytics-rate.test.ts",
+      "tests/billing-rate.test.ts",
+      "tests/config-load.test.ts",
+      "tests/dashboard-auth.test.ts",
+      "tests/invoice-email.test.ts"
+    ]
+  },
+  "expectedUpdate": {
+    "stripeRequirement": ">=21.0.1 <22.0.0",
+    "affectedPaths": [
+      "src/analytics/checkout-conversion-rate.ts",
+      "src/billing/checkout-settlement-rate.ts"
+    ],
+    "automaticPatchPaths": ["package.json"],
+    "manualVerificationPaths": [
+      "pnpm-lock.yaml",
+      "tests/analytics-rate.test.ts",
+      "tests/billing-rate.test.ts",
+      "tests/support/stripe.ts"
+    ],
+    "untouchedPaths": [
+      "src/auth/dashboard-auth.ts",
+      "src/config/load-config.ts",
+      "src/notifications/send-invoice-email.ts"
+    ],
+    "applicationSourceSha256": {
+      "src/auth/dashboard-auth.ts": "c217d49dabfb257a15f8d20054a90f417741bc8edf6b4421dd503609a97ea82c",
+      "src/config/load-config.ts": "3e38f4fbd214c066e3efc011d8796b2d40a93a84e5d06158b9a10101c95ecc8d",
+      "src/notifications/send-invoice-email.ts": "1566b61c2e554e76e66bd513433c7f643a8ffb18d3a72784d7743db31c60069d"
+    }
+  },
+  "outdatedInventory": {
+    "informationalOnly": true,
+    "note": "Other deliberately outdated providers carried by this multi-provider fixture. Informational context for demo narration only; they are not part of the stripe hero update, carry no validated update action, and no automated change should be derived from them.",
+    "entries": [
+      {
+        "dependency": "better-auth",
+        "baselinePin": "1.6.18",
+        "latestKnownVersion": "1.7.2",
+        "latestKnownMajorNote": "Still in major 1 as of authoring; a normal semver-range bump."
+      },
+      {
+        "dependency": "dotenv",
+        "baselinePin": "16.4.5",
+        "latestKnownVersion": "17.4.2",
+        "latestKnownMajorNote": "One full major behind (16 -> 17); check for print/runtime behavior changes."
+      },
+      {
+        "dependency": "resend",
+        "baselinePin": "6.8.0",
+        "latestKnownVersion": "6.24.0",
+        "latestKnownMajorNote": "Stays in major 6; minor-level drift only at authoring time."
+      },
+      {
+        "dependency": "semver",
+        "baselinePin": "7.6.3",
+        "latestKnownVersion": "7.8.5",
+        "latestKnownMajorNote": "Stays in major 7; patch/minor drift only at authoring time."
+      }
+    ]
+  },
+  "identityResolution": {
+    "baseCommitCommand": "git rev-parse refs/heads/main",
+    "treeCommand": "git rev-parse refs/heads/main^{tree}",
+    "note": "Commit and tree identities are reported after this self-containing manifest is committed."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "provider-update-demo-multi",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@biomejs/biome": "2.5.4",
+    "@types/node": "24.13.3",
+    "@types/semver": "7.8.0",
+    "better-auth": "1.6.18",
+    "dotenv": "16.4.5",
+    "resend": "6.8.0",
+    "semver": "7.6.3",
+    "stripe": "^20.3.0",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "test": "node scripts/verify.mjs"
+  }
+}
