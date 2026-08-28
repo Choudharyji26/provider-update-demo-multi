@@ -10,7 +10,7 @@
     "dotenv": "16.4.5",
     "resend": "6.8.0",
     "semver": "7.6.3",
-    "stripe": "^20.3.0",
+    "stripe": ">=21.0.1 <22.0.0",
     "typescript": "6.0.3"
   },
   "scripts": {
